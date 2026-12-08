@@ -92,6 +92,27 @@ tr.f{transform:translateX(-18px)}tr.f.in{transform:none}
 .short{position:absolute;left:50%;--x:-50%;bottom:max(5vh,58px);width:max-content;max-width:92vw;text-align:center;font-size:clamp(14px,1.35vw,19px);padding:12px 22px;border-radius:14px;background:rgba(40,34,10,.45);border:1px solid rgba(255,209,102,.35)}
 .short .pill{margin-right:10px;color:var(--am)}
 @media(max-width:760px){.hbx{width:42vw;font-size:12px}.hbx.l{top:auto;bottom:22vh}.hbx.r1{top:14vh}.hbx.r2{top:auto;bottom:22vh}.short{white-space:normal;width:90vw}}
+.quiz{position:absolute;left:50%;top:54%;--x:-50%;--y:-50%;width:min(940px,90vw)}
+.qq{font-family:Unbounded,sans-serif;font-weight:300;font-size:clamp(19px,2.1vw,30px);text-align:center;margin:0 0 26px;line-height:1.3}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;list-style:none;padding:0;margin:0}
+.opts li{display:flex;gap:14px;align-items:center;padding:16px 20px;border:1px solid rgba(170,190,180,.25);border-radius:14px;background:rgba(8,26,34,.62);font-size:clamp(15px,1.3vw,19px);transition:opacity .6s,border-color .6s,background .6s,box-shadow .6s}
+.opts i{font-style:normal;font-family:Unbounded,sans-serif;font-weight:300;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--cy);color:var(--cy);transition:all .6s}
+.slide:has(.ans.in) .opts li:not(.ok){opacity:.32}
+.slide:has(.ans.in) .opts li.ok{border-color:var(--gr);background:rgba(181,242,92,.12);box-shadow:0 0 26px rgba(181,242,92,.25)}
+.slide:has(.ans.in) .opts li.ok i{background:var(--gr);border-color:var(--gr);color:#0b1a0c}
+.ans{margin:22px 0 0;text-align:center;color:#d6d9d2;font-size:clamp(15px,1.35vw,19px)}.ans b{color:var(--gr);font-family:Unbounded,sans-serif;font-weight:400}
+.slide[data-scene=thanks] .f{transition-delay:2.2s}.slide[data-scene=thanks] .c{transition-delay:calc(2.2s + var(--i)*45ms)}.slide[data-scene=thanks] .ty2{transition-delay:0s;color:var(--am)}
+.slide[data-scene=thanks] h1{font-size:clamp(30px,6vw,96px)}
+@property --r{syntax:'<length>';inherits:true;initial-value:200vmax}
+#irisW{position:fixed;inset:0;z-index:9;pointer-events:none;--r:200vmax}
+#irisW .m{position:absolute;inset:0;background:#020a0e;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px))}
+#irisW .ring{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(46,230,197,.8);box-shadow:0 0 24px rgba(46,230,197,.6),inset 0 0 24px rgba(46,230,197,.35);opacity:0}
+#irisW .ot{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:Unbounded,sans-serif;font-weight:200;letter-spacing:.3em;font-size:clamp(11px,1.1vw,15px);color:#9fd8cc;opacity:0}
+#irisW.open{animation:irO 2.1s 1.3s cubic-bezier(.7,0,.2,1) both}#irisW.open .ring{animation:rgO 2.1s 1.3s both}#irisW.open .ot{animation:otO 1.6s .1s both}
+@keyframes irO{from{--r:0px}to{--r:200vmax}}@keyframes rgO{0%{opacity:1}70%{opacity:.8}100%{opacity:0}}@keyframes otO{0%,100%{opacity:0}30%,70%{opacity:1}}
+#irisW.close{animation:irC 2.6s cubic-bezier(.6,0,.2,1) both}#irisW.close .ring{animation:rgC 2.6s both}
+@keyframes irC{from{--r:200vmax}to{--r:min(62vmin,600px)}}@keyframes rgC{from{opacity:0}to{opacity:.9}}
+@media(max-width:760px){.opts{grid-template-columns:1fr}}
 @media(max-width:760px){.side{top:auto;bottom:12vh;width:auto;right:20px;gap:12px}.side.r{left:20px}.apps{grid-template-columns:1fr 1fr;inset:16vh 16px 10vh;gap:10px}.app{padding:12px}.three{grid-template-columns:1fr;inset:18vh 20px 14vh}.words{grid-template-columns:1fr;inset:16vh 20px 22vh}.defs{flex-direction:column;gap:10px;white-space:normal;width:88vw}.cap{bottom:84px}#ctl button.x{display:none}}
 @media(prefers-reduced-motion:reduce){.f,.slide,#sc{transition:opacity .3s!important;filter:none!important}}
 </style>
@@ -219,6 +240,35 @@ tr.f{transform:translateX(-18px)}tr.f.in{transform:none}
   <div class="three"><div class="f" data-s="1"><b class="am">Writing head</b><span>Stores data</span></div><div class="f" data-s="2"><b class="cy">Reading head</b><span>Reads data</span></div><div class="f" data-s="3"><b class="gr">GMR effect</b><span>Helps the reading head detect magnetic data</span></div></div>
 </section>
 
+<section class="slide" data-t="Quiz 1" data-n="2" data-scene="quiz">
+  <h2 class="f in" data-s="0">Quick quiz · 1 of 5</h2>
+  <div class="quiz f" data-s="0"><p class="qq">What does GMR stand for?</p><ol class="opts"><li><i>A</i><span>Giant Magnetic Resonance</span></li><li class="ok"><i>B</i><span>Giant Magnetoresistance</span></li><li><i>C</i><span>General Magnetic Reading</span></li><li><i>D</i><span>Great Metal Resistance</span></li></ol><p class="ans f" data-s="1">Answer: <b>B</b> · GMR = Giant Magnetoresistance.</p></div>
+</section>
+
+<section class="slide" data-t="Quiz 2" data-n="2" data-scene="quiz">
+  <h2 class="f in" data-s="0">Quick quiz · 2 of 5</h2>
+  <div class="quiz f" data-s="0"><p class="qq">When the two magnetic layers are parallel, the resistance is…</p><ol class="opts"><li><i>A</i><span>High</span></li><li><i>B</i><span>Zero</span></li><li><i>C</i><span>Infinite</span></li><li class="ok"><i>D</i><span>Low</span></li></ol><p class="ans f" data-s="1">Answer: <b>D</b> · Parallel: matching-spin electrons slip through, so resistance is low.</p></div>
+</section>
+
+<section class="slide" data-t="Quiz 3" data-n="2" data-scene="quiz">
+  <h2 class="f in" data-s="0">Quick quiz · 3 of 5</h2>
+  <div class="quiz f" data-s="0"><p class="qq">Which part of a hard disk drive works on the GMR effect?</p><ol class="opts"><li class="ok"><i>A</i><span>Reading head</span></li><li><i>B</i><span>Writing head</span></li><li><i>C</i><span>Platter</span></li><li><i>D</i><span>Spindle</span></li></ol><p class="ans f" data-s="1">Answer: <b>A</b> · The reading head uses GMR to read the stored 0s and 1s.</p></div>
+</section>
+
+<section class="slide" data-t="Quiz 4" data-n="2" data-scene="quiz">
+  <h2 class="f in" data-s="0">Quick quiz · 4 of 5</h2>
+  <div class="quiz f" data-s="0"><p class="qq">In the GMR formula (<i>R</i><sub>AP</sub> − <i>R</i><sub>P</sub>) / <i>R</i><sub>P</sub>, what is <i>R</i><sub>AP</sub>?</p><ol class="opts"><li><i>A</i><span>Resistance in parallel condition</span></li><li><i>B</i><span>Resistance with no field</span></li><li class="ok"><i>C</i><span>Resistance in antiparallel condition</span></li><li><i>D</i><span>Resistance of the writing head</span></li></ol><p class="ans f" data-s="1">Answer: <b>C</b> · <i>R</i><sub>AP</sub> is the resistance in the antiparallel condition.</p></div>
+</section>
+
+<section class="slide" data-t="Quiz 5" data-n="2" data-scene="quiz">
+  <h2 class="f in" data-s="0">Quick quiz · 5 of 5</h2>
+  <div class="quiz f" data-s="0"><p class="qq">The writing head of an HDD works like a tiny…</p><ol class="opts"><li><i>A</i><span>Battery</span></li><li><i>B</i><span>Capacitor</span></li><li><i>C</i><span>GMR sensor</span></li><li class="ok"><i>D</i><span>Electromagnet</span></li></ol><p class="ans f" data-s="1">Answer: <b>D</b> · Current through it makes a magnetic field that stores data.</p></div>
+</section>
+
+<section class="slide" data-t="Thank you" data-n="2" data-scene="thanks">
+  <div class="hero"><div><h1 class="f" data-s="0">THANK YOU</h1><p class="f" data-s="0">Giant Magnetoresistance · the read-write head of a hard disk</p><p class="f ty2" data-s="1">Questions?</p></div></div>
+</section>
+
 <div id="hud"><div id="cnt"><span id="num">01 / 18</span><span id="ttl"></span><span id="dots"></span></div>
 <div id="ctl">
 <button id="pv" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -226,6 +276,7 @@ tr.f{transform:translateX(-18px)}tr.f.in{transform:none}
 <button id="og" class="x" aria-label="All slides"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
 <button id="fs" class="x" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div></div>
+<div id="irisW" class="open"><div class="m"></div><div class="ring"></div><div class="ot">APPLICATIONS OF NANOTECHNOLOGY IN ELECTRONICS</div></div>
 <canvas id="px" style="z-index:7;pointer-events:none"></canvas><div id="bar"></div><div id="hint">Press → or click to continue</div>
 <div id="ov" role="dialog" aria-label="All slides"><div></div></div>
 
@@ -445,6 +496,17 @@ read(t,s){const n=10,cw=Math.min(W*.08,96),x0=W*.5-n*cw/2,ty=H*.52;const dirs=[1
   txt('current',x0-12,sy-sh/2,C.mut,12,'right',a);
   for(let i=0;i<ci+1;i++)txt(dirs[i]>0?'1':'0',x0+i*cw+cw/2,sy+22,dirs[i]>0?C.gr:C.mg,18,'center',a);
   txt(par?'parallel → low R → high current → 1':'antiparallel → high R → little current → 0',hx,ty-H*.21,par?C.gr:C.mg,14,'center',a)},
+quiz(t,s){},
+thanks(t,s){/* closing: the GMR stack collapses to a line, then to a spark, then bursts into particles */
+  const cxp=W/2,cyp=H/2,Wd=Math.min(W*.5,640),lh=Math.min(H*.07,52),gap=lh*.55;
+  const c1=ease(cl(t/1.3)),c2=ease(cl((t-1.3)/.6)),b=cl((t-1.9)/1.8);
+  if(c2<1){const w=Wd*(1-c2),x=cxp-w/2,hh=Math.max(1.5,lh*(1-c1)),off=(lh+gap)*(1-c1);
+    if(c1<1){slab(x,cyp+off-hh/2,w,hh,w*.32*(1-c1),C.cy,1-c1*.3,.24);slab(x,cyp-hh*.25,w,hh*.5,w*.32*(1-c1),C.sl,1-c1*.3,.35);slab(x,cyp-off-hh/2,w,hh,w*.32*(1-c1),C.cy,1-c1*.3,.24)}
+    else{cx.save();glow(C.cy,24);cx.strokeStyle='#f0fff9';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,cyp);cx.lineTo(x+w,cyp);cx.stroke();cx.restore()}}
+  if(t>1.7&&t<2.4){const k=(t-1.7)/.7;dot(cxp,cyp,3+14*Math.sin(k*Math.PI),'#f0fff9',1-k*.6)}
+  if(b>0){const R=Math.hypot(W,H)*.55;for(let i=0;i<140;i++){const th=i*2.39996,sp=.35+((i*37)%50)/60,r=R*sp*ease(Math.min(1,b*1.4))*(.4+.6*((i*13)%10)/10),a=b<1?1-b*.5:.5;
+    const ring=Math.min(W,H)*.46*(1+.03*Math.sin(t*1.3+i));const rr=b<1?r:Math.min(r,ring+((i*7)%30)-15);
+    const x=cxp+Math.cos(th+t*.05)*rr,y=cyp+Math.sin(th+t*.05)*rr*.9;cx.fillStyle=[C.cy,C.am,C.mg,C.vi][i%4];cx.globalAlpha=a*.85;cx.beginPath();cx.arc(x,y,1.2+(i%3)*.6,0,7);cx.fill()}cx.globalAlpha=1}},
 apps(t,s){},
 calm(t,s){S.apps(t,s)},
 end(t,s){S.apps(t,s)}
@@ -481,7 +543,7 @@ function drawTR(now){px.clearRect(0,0,W,H);if(!TR)return;const e=(now-TR.t0)/100
     px.lineWidth=q.r*.8;px.beginPath();px.moveTo(ox,oy);px.lineTo(x,y);px.stroke();px.beginPath();px.arc(x,y,q.r,0,7);px.fill()}
   px.globalAlpha=1;px.globalCompositeOperation='source-over';if(e>T+.4)TR=null}
 function go(i,s=0){if(i<0||i>=A.length||busy)return;if(i!==cur){busy=true;const old=A[cur];old.classList.add('leave');if(!RM)startTR();
-  setTimeout(()=>{old.classList.remove('leave');cur=i;step=s;for(const k in V)delete V[k];t0=st0=performance.now();render();setTimeout(()=>{busy=false},500)},RM?60:560);return}
+  setTimeout(()=>{old.classList.remove('leave');cur=i;step=s;for(const k in V)delete V[k];t0=st0=performance.now();render();irisCheck();setTimeout(()=>{busy=false},500)},RM?60:560);return}
   step=s;st0=performance.now();render()}
 function next(){$('#hint').style.opacity=0;step<nOf(cur)-1?go(cur,step+1):go(cur+1,0)}
 function prev(){step>0?go(cur,step-1):cur>0&&go(cur-1,nOf(cur-1)-1)}
@@ -497,8 +559,10 @@ $('#og').onclick=ovT;$('#ov').addEventListener('click',e=>{const b=e.target.clos
 
 /* ---------- loop ---------- */
 function frame(now){dt=Math.min(.05,(now-last)/1000);last=now;const tg=now/1000;drawBg(RM?0:tg);
-  drawTR(now);cx.clearRect(0,0,W,H);const t=(now-t0)/1000;if(cur===0&&step===0&&t>7.6&&!window._auto){window._auto=1;go(0,1)}const fn=S[A[cur].dataset.scene];if(fn){cx.save();fn(RM?2:t,step);cx.restore()}requestAnimationFrame(frame)}
+  drawTR(now);cx.clearRect(0,0,W,H);const t=(now-t0)/1000;if(cur===0&&step===0&&t>7.6&&!window._auto){window._auto=1;go(0,1)}const fn=S[A[cur].dataset.scene];if(fn){cx.save();fn(RM?2:Math.max(0,t),step);cx.restore()}requestAnimationFrame(frame)}
 const h=parseInt((location.hash||'').replace('#s',''));if(h>0&&h<=A.length)cur=h-1;
+const IR=$('#irisW');if(cur!==0||RM)IR.classList.remove('open');else{t0+=1300;st0+=1300}
+let irT=0;function irisCheck(){clearTimeout(irT);IR.classList.remove('close');if(A[cur].dataset.scene==='thanks'&&!RM)irT=setTimeout(()=>{IR.classList.remove('open');IR.classList.add('close')},4200)}irisCheck();
 render();requestAnimationFrame(frame);
 }
 </script>
