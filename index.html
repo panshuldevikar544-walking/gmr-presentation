@@ -85,6 +85,13 @@ tr.f{transform:translateX(-18px)}tr.f.in{transform:none}
 #ov button em{display:block;font-style:normal;font-family:Unbounded,sans-serif;font-weight:300;color:var(--cy);margin-bottom:6px}
 #ov button:hover,#ov button:focus-visible{border-color:var(--cy);outline:none}
 #hint{position:fixed;right:max(2vw,12px);bottom:62px;z-index:5;font-size:13px;color:#7c7f79;transition:opacity 1s}
+.hbx{position:absolute;width:min(300px,24vw);padding:14px 18px 12px;border-radius:14px;background:rgba(8,26,34,.62);border:1px solid rgba(170,190,180,.2);font-size:clamp(13px,1.05vw,15.5px);line-height:1.45;color:#d6d9d2}
+.hbx b{display:block;font-family:Unbounded,sans-serif;font-weight:300;font-size:clamp(14px,1.25vw,18px);margin-bottom:6px}
+.hbx ul{margin:0;padding-left:18px}.hbx li{margin:3px 0}
+.hbx.l{left:max(4.5vw,20px);top:24vh}.hbx.r1{right:max(4.5vw,20px);top:17vh}.hbx.r2{right:max(4.5vw,20px);top:53vh}
+.short{position:absolute;left:50%;--x:-50%;bottom:max(5vh,58px);width:max-content;max-width:92vw;text-align:center;font-size:clamp(14px,1.35vw,19px);padding:12px 22px;border-radius:14px;background:rgba(40,34,10,.45);border:1px solid rgba(255,209,102,.35)}
+.short .pill{margin-right:10px;color:var(--am)}
+@media(max-width:760px){.hbx{width:42vw;font-size:12px}.hbx.l{top:auto;bottom:22vh}.hbx.r1{top:14vh}.hbx.r2{top:auto;bottom:22vh}.short{white-space:normal;width:90vw}}
 @media(max-width:760px){.side{top:auto;bottom:12vh;width:auto;right:20px;gap:12px}.side.r{left:20px}.apps{grid-template-columns:1fr 1fr;inset:16vh 16px 10vh;gap:10px}.app{padding:12px}.three{grid-template-columns:1fr;inset:18vh 20px 14vh}.words{grid-template-columns:1fr;inset:16vh 20px 22vh}.defs{flex-direction:column;gap:10px;white-space:normal;width:88vw}.cap{bottom:84px}#ctl button.x{display:none}}
 @media(prefers-reduced-motion:reduce){.f,.slide,#sc{transition:opacity .3s!important;filter:none!important}}
 </style>
@@ -151,6 +158,14 @@ tr.f{transform:translateX(-18px)}tr.f.in{transform:none}
   <div class="side r"><div class="item f" data-s="1"><b class="vi">1 · Hard disk (platters)</b><span>Circular plates coated with magnetic material. Data sits in tiny magnetic regions.</span></div><div class="item f" data-s="2"><b class="am">2 · Writing head</b><span>Works like a tiny electromagnet. Current makes a magnetic field. Stores data.</span></div><div class="item f" data-s="3"><b class="cy">3 · Reading head</b><span>Works on the GMR effect. Detects changes in magnetic field. Reads data.</span></div></div>
 </section>
 
+<section class="slide" data-t="HDD construction" data-n="5" data-scene="hdd3d">
+  <h2 class="f in" data-s="0">Construction of Hard Disk Drive (HDD)</h2>
+  <div class="hbx l f" data-s="1" id="hb1"><b class="vi">1. Hard Disk (Platters)</b><ul><li>It has circular plates called platters.</li><li>These platters are coated with magnetic material.</li><li>Data is stored in tiny magnetic regions on these plates.</li></ul></div>
+  <div class="hbx r1 f" data-s="2" id="hb2"><b class="am">2. Writing Head</b><ul><li>It works like a tiny electromagnet.</li><li>When current passes through it, it produces a magnetic field.</li><li>It is used to store data.</li></ul></div>
+  <div class="hbx r2 f" data-s="3" id="hb3"><b class="gr">3. Reading Head</b><ul><li>It works on GMR effect.</li><li>It detects the magnetic changes on the disk.</li><li>It reads the stored data (0s and 1s).</li></ul></div>
+  <div class="short f" data-s="4"><span class="pill">In short…</span> HDD = <b class="vi">(1) Platters</b> to store data + <b class="am">(2) Writing Head</b> to write + <b class="gr">(3) Reading Head</b> to read</div>
+</section>
+
 <section class="slide" data-t="Part 2" data-n="2" data-scene="part2">
   <div class="hero"><div><p class="f" data-s="0" style="color:var(--mut);letter-spacing:.3em;font-size:14px">PART 2</p><h1 class="f" data-s="0" style="font-size:clamp(28px,4.6vw,70px);letter-spacing:.08em">Writing, reading<br>and applications</h1><p class="f" data-s="1">How the head stores and reads 0s and 1s, and where else GMR is used.</p></div></div>
 </section>
@@ -204,7 +219,7 @@ tr.f{transform:translateX(-18px)}tr.f.in{transform:none}
   <div class="three"><div class="f" data-s="1"><b class="am">Writing head</b><span>Stores data</span></div><div class="f" data-s="2"><b class="cy">Reading head</b><span>Reads data</span></div><div class="f" data-s="3"><b class="gr">GMR effect</b><span>Helps the reading head detect magnetic data</span></div></div>
 </section>
 
-<div id="hud"><div id="cnt"><span id="num">01 / 17</span><span id="ttl"></span><span id="dots"></span></div>
+<div id="hud"><div id="cnt"><span id="num">01 / 18</span><span id="ttl"></span><span id="dots"></span></div>
 <div id="ctl">
 <button id="pv" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button id="nx" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -231,7 +246,7 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>x<.5?4*x*x*x:1-(-2*x+2)
 
 /* ---------- background: GMR world: spin-domain lattice, flowing field lines, electron current, disk tracks ---------- */
 /* ---------- background: calm deep field with a few slow magnetic field lines ---------- */
-const TINT=[[6,22,30],[7,24,34],[9,20,34],[5,25,30],[10,21,32],[6,20,36],[5,26,34],[8,23,30],[10,20,33],[6,22,36],[6,22,30],[7,25,33],[11,21,30],[5,24,34],[8,21,36],[7,23,31],[6,22,30]];let tc=[6,22,30];
+const TINT=[[6,22,30],[7,24,34],[9,20,34],[5,25,30],[10,21,32],[6,20,36],[5,26,34],[8,23,30],[10,20,33],[6,22,36],[7,22,34],[6,22,30],[7,25,33],[11,21,30],[5,24,34],[8,21,36],[7,23,31],[6,22,30]];let tc=[6,22,30];
 function drawBg(t){
   const tg=TINT[cur%TINT.length];for(let k=0;k<3;k++)tc[k]+=(tg[k]-tc[k])*Math.min(1,dt*2);
   bx.fillStyle=`rgb(${tc[0]|0},${tc[1]|0},${tc[2]|0})`;bx.fillRect(0,0,W,H);
@@ -352,6 +367,58 @@ build(t,s){const cxp=W*.32,cyp=H*.68,R=Math.min(W*.22,H*.3);const a=tw('ba',s>=1
   const wx=cxp+R*.15,wy=cyp-R*.75-(1-b)*60;if(b>0){cx.save();cx.globalAlpha=b;glow(C.am,14);cx.strokeStyle=C.am;cx.lineWidth=2;for(let i=0;i<5;i++){cx.beginPath();cx.ellipse(wx+i*12,wy,6,18,0,0,7);cx.stroke()}const ph=(t*2)%1;dot(wx+ph*48,wy-18+ph*36,3,'#fff');cx.restore();txt('writing head',wx+24,wy-36,C.am,13,'center',b);arrow(wx+24,wy+24,wx+24,cyp-R*.2,rgba(C.am,.7),1.5,b)}
   // reading head: mini GMR stack
   const rx=cxp-R*.65,ry=cyp-R*.95-(1-c)*60;if(c>0){stack(rx,ry,70,14,1,Math.sin(t*2)>0?1:-1,c);txt('reading head (GMR)',rx+30,ry-22,C.cy,13,'center',c)}},
+hdd3d(t,s){/* live pseudo-3D model of an HDD: case, stacked platters, spindle, actuator arms, writing + reading heads */
+  const a1=tw('h3a',s>=1?1:0,1.6),a2=tw('h3b',s>=2?1:0,1.6),a3=tw('h3c',s>=3?1:0,1.6),ap=tw('h3o',1,1.2);
+  const ox=W*.5,oy=H*.56,U=Math.min(W*.26,H*.42),yaw=-.55+Math.sin(t*.25)*.16,pit=.62,cy_=Math.cos(yaw),sy_=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+  const P=(x,y,z)=>{const X=x*cy_-z*sy_,Z=x*sy_+z*cy_;return[ox+X*U,oy-(y*cp+Z*sp)*U,Z]};
+  const poly=(pts,fill,stroke,lw=1)=>{cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=lw;cx.stroke()}};
+  const vis=pts=>{let A=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];A+=p[0]*q[1]-q[0]*p[1]}return A<0};
+  const box=(x0,y0,z0,x1,y1,z1,top,side,edge)=>{const c=(x,y,z)=>P(x,y,z);
+    const F=[[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1],top],[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],side],[[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0],side],[[x1,y0,z1],[x0,y0,z1],[x0,y1,z1],[x1,y1,z1],side],[[x0,y0,z1],[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],side]];
+    for(const f of F){const pts=f.slice(0,4).map(q=>c(...q));if(!vis(pts))continue;poly(pts,f[4],edge)}};
+  const circ=(x,y,z,r,n=56)=>{const o=[];for(let i=0;i<n;i++){const an=i/n*6.283;o.push(P(x+Math.cos(an)*r,y,z+Math.sin(an)*r))}return o};
+  cx.save();cx.globalAlpha=ap;
+  // shadow
+  cx.fillStyle='rgba(0,0,0,.35)';poly(circ(0,-.09,0,.95,40).map(p=>[p[0],p[1]+U*.05]),'rgba(0,0,0,.28)');
+  // case
+  box(-.62,-.08,-.82,.62,0,.82,'#2a3036','#1a1f24','rgba(200,210,205,.18)');
+  poly([P(-.58,.001,-.78),P(.58,.001,-.78),P(.58,.001,.78),P(-.58,.001,.78)],null,'rgba(200,210,205,.12)');
+  for(const[x,z]of[[-.52,-.72],[.52,-.72],[.52,.72],[-.52,.72]]){const q=P(x,.002,z);cx.fillStyle='#4a5258';cx.beginPath();cx.ellipse(q[0],q[1],U*.025,U*.025*sp,0,0,7);cx.fill()}
+  // platters
+  const PX=-.12,PZ=-.18,PR=.5,spin=t*1.6;
+  for(let k=0;k<3;k++){const y=.05+k*.06;
+    poly(circ(PX,y-.018,PZ,PR),'#6d767d');
+    const top=circ(PX,y,PZ,PR);const gg=cx.createLinearGradient(top[0][0],top[14][1],top[28][0],top[42][1]);gg.addColorStop(0,'#c9d0d4');gg.addColorStop(.45,'#eef2f3');gg.addColorStop(.55,'#a9b1b6');gg.addColorStop(1,'#d7dde0');
+    poly(top,gg,'rgba(255,255,255,.5)');
+    if(k===2){ // magnetic tracks + bits on top platter
+      if(a1>.01){cx.save();cx.globalAlpha=ap*a1;for(let r=.2;r<.48;r+=.055){poly(circ(PX,y+.001,PZ,r,48),null,rgba(C.vi,.45),1)}
+        for(let i=0;i<40;i++){const an=i/40*6.283+spin*.35,r=.34+((i*7)%3)*.055,q=P(PX+Math.cos(an)*r,y+.002,PZ+Math.sin(an)*r);cx.fillStyle=(i*13)%3?rgba(C.cy,.85):rgba(C.mg,.85);cx.fillRect(q[0]-2,q[1]-1.5,4,3)}cx.restore()}
+      // sheen rotating
+      const sa=spin%6.283;poly([P(PX,y+.003,PZ),P(PX+Math.cos(sa)*PR*.98,y+.003,PZ+Math.sin(sa)*PR*.98),P(PX+Math.cos(sa+.35)*PR*.98,y+.003,PZ+Math.sin(sa+.35)*PR*.98)],'rgba(255,255,255,.22)');}}
+  // spindle hub
+  const hy=.05+2*.06+.01;poly(circ(PX,hy,PZ,.12,32),'#9aa3a8','rgba(255,255,255,.6)');poly(circ(PX,hy+.03,PZ,.08,28),'#c3cacd','rgba(255,255,255,.7)');
+  for(let i=0;i<6;i++){const an=i/6*6.283+spin,q=P(PX+Math.cos(an)*.1,hy+.004,PZ+Math.sin(an)*.1);cx.fillStyle='#5a6267';cx.beginPath();cx.arc(q[0],q[1],U*.009,0,7);cx.fill()}
+  // ribbon cable
+  poly([P(.3,.005,.25),P(.5,.005,.2),P(.52,.005,.42),P(.36,.005,.5)],'#c27a2c','rgba(255,190,110,.6)');
+  // actuator
+  const AX=.4,AZ=.32,seek=Math.sin(t*.9)*.12;
+  poly(circ(AX,.02,AZ,.12,28),'#7d868c');for(let yy=.04;yy<.22;yy+=.02)poly(circ(AX,yy,AZ,.12,28),'#8d969b');poly(circ(AX,.22,AZ,.12,28),'#b8c0c4','rgba(255,255,255,.6)');poly(circ(AX,.225,AZ,.04,18),'#6e777c');
+  const heads=[];
+  for(const[yy,col,on,isW,th]of[[.145,C.gr,a3,0,2.55+seek],[.2,C.am,a2,1,1.5+seek]]){const ex=PX+Math.cos(th)*.4,ez=PZ+Math.sin(th)*.4,dx_=ex-AX,dz_=ez-AZ,L_=Math.hypot(dx_,dz_),nx=-dz_/L_,nz=dx_/L_;
+    poly([P(AX+nx*.07,yy,AZ+nz*.07),P(ex+nx*.025,yy,ez+nz*.025),P(ex-nx*.025,yy,ez-nz*.025),P(AX-nx*.07,yy,AZ-nz*.07)],'#aeb6ba','rgba(255,255,255,.55)');
+    const tip=P(ex,yy-.012,ez);const hc=on>.05?col:'#c9a44a';cx.save();if(on>.05){glow(col,14*on)}cx.fillStyle=hc;cx.beginPath();cx.ellipse(tip[0],tip[1],U*.032,U*.018,0,0,7);cx.fill();cx.restore();heads.push({p:tip,isW,on})}
+  // writing head effect: field rings into the disk
+  const wh=heads[1],rh=heads[0];
+  if(a2>.01){for(let i=0;i<3;i++){const ph=(t*1.2+i/3)%1;cx.save();cx.globalAlpha=ap*a2*(1-ph);cx.strokeStyle=C.am;cx.lineWidth=1.6;cx.beginPath();cx.ellipse(wh.p[0],wh.p[1]+6,6+ph*U*.12,(6+ph*U*.12)*sp*.6,0,0,7);cx.stroke();cx.restore()}
+    const cd=Math.sin(t*3)>0?1:-1;txt(cd>0?'current →':'current ←',wh.p[0],wh.p[1]-22,C.am,12,'center',a2)}
+  // reading head effect: live 0/1 signal
+  if(a3>.01){const bx0=rh.p[0]-60,by0=rh.p[1]+30;cx.save();cx.globalAlpha=ap*a3;cx.strokeStyle=C.gr;cx.lineWidth=2;cx.beginPath();for(let i=0;i<=60;i++){const v=Math.sin(Math.floor((t*2+i/12)))>0?1:0;const X=bx0+i*2,Y=by0-v*14;i?cx.lineTo(X,Y):cx.moveTo(X,Y)}cx.stroke();cx.restore();
+    const bit=Math.sin(Math.floor(t*2+5))>0?'1':'0';txt('reads '+bit,rh.p[0]+70,by0-7,C.gr,14,'left',a3)}
+  // leader lines to the boxes
+  const lead=(id,pt,col,a)=>{const el=document.getElementById(id);if(!el||a<.02)return;const r=el.getBoundingClientRect();const left=r.left>W/2;const ex=left?r.left-6:r.right+6,ey=r.top+r.height*.35;
+    cx.save();cx.globalAlpha=a*.9;cx.strokeStyle=col;cx.lineWidth=1.6;cx.setLineDash([5,5]);cx.lineDashOffset=-t*14;cx.beginPath();cx.moveTo(ex,ey);cx.quadraticCurveTo((ex+pt[0])/2,ey,pt[0],pt[1]);cx.stroke();cx.setLineDash([]);cx.fillStyle=col;cx.beginPath();cx.arc(pt[0],pt[1],4,0,7);cx.fill();cx.restore()};
+  lead('hb1',P(PX-.18,.17,PZ+.1),C.vi,a1);lead('hb2',wh.p,C.am,a2);lead('hb3',rh.p,C.gr,a3);
+  cx.restore()},
 part2(t,s){S.hook(t+30,1)},
 head(t,s){const ty=H*.62,cw=Math.min(W*.085,110),n=Math.ceil(W/cw)+2,off=(t*40)%(cw*2);const a=tw('hd1',s>=1?1:0,1.5),b=tw('hd2',s>=2?1:0,1.5),c=tw('hd3',s>=3?1:0,1.5);
   for(let i=-1;i<n;i++){const x=i*cw-off,up=((i+1000)%2===0);slab(x,ty,cw-4,H*.06,cw*.35,up?C.cy:C.mg,a*.95,.25);arrow(x+cw*.2*(up?1:1),ty+H*.03,x+cw*.75,ty+H*.03,'#fff',2,0);const L=cw*.3;arrow(x+cw/2-L*(up?1:-1),ty+H*.03,x+cw/2+L*(up?1:-1),ty+H*.03,'#fff',2,a*.85);txt(up?'S         N':'N         S',x+cw/2,ty+H*.06+14,C.mut,11,'center',a*.8)}
